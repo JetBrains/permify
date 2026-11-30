@@ -157,8 +157,8 @@ func newDB(writerUri, readerUri string, opts ...Option) (*Postgres, error) {
 		readConfig.ConnConfig.ConnectTimeout = pg.connectTimeout
 	}
 
-	writeConfig.ConnConfig.Tracer = otelpgx.NewTracer()
-	readConfig.ConnConfig.Tracer = otelpgx.NewTracer()
+	writeConfig.ConnConfig.Tracer = otelpgx.NewTracer(otelpgx.WithTrimSQLInSpanName())
+	readConfig.ConnConfig.Tracer = otelpgx.NewTracer(otelpgx.WithTrimSQLInSpanName())
 
 	// Create connection pools for both writing and reading operations using the configured settings.
 	pg.WritePool, pg.ReadPool, err = createPools(
